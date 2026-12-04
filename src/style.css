@@ -1,0 +1,428 @@
+/* ============================================================
+   Slot Components Plugin — UI styles
+   Built on top of @penpot/plugin-styles CSS variables
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-family, 'Work Sans', system-ui, sans-serif);
+  font-size: 12px;
+  color: var(--color-foreground-primary, #E8E9EA);
+  background: var(--color-background-primary, #1E1E1E);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid var(--color-background-tertiary, #3B3B3B);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-foreground-primary, #E8E9EA);
+}
+
+/* ---- Tabs ---- */
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-background-tertiary, #3B3B3B);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-foreground-secondary, #A0A0A0);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+  color: var(--color-foreground-primary, #E8E9EA);
+}
+
+.tab-btn.active {
+  color: var(--color-accent-primary, #7C3AED);
+  border-bottom-color: var(--color-accent-primary, #7C3AED);
+}
+
+/* ---- Tab panels ---- */
+
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  gap: 10px;
+}
+
+.tab-panel.active {
+  display: flex;
+}
+
+/* ---- Panel utilities ---- */
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-row--spaced {
+  justify-content: space-between;
+}
+
+.label-muted {
+  font-size: 11px;
+  color: var(--color-foreground-secondary, #A0A0A0);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--color-foreground-secondary, #A0A0A0);
+  line-height: 1.5;
+  padding: 2px 0;
+}
+
+.empty-state {
+  font-size: 11px;
+  color: var(--color-foreground-secondary, #A0A0A0);
+  line-height: 1.6;
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---- Buttons ---- */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  background: var(--color-accent-primary, #7C3AED);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-primary:hover { opacity: 0.85; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  background: var(--color-background-secondary, #2C2C2C);
+  color: var(--color-foreground-primary, #E8E9EA);
+  border: 1px solid var(--color-background-tertiary, #3B3B3B);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-secondary:hover {
+  background: var(--color-background-tertiary, #3B3B3B);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--color-foreground-secondary, #A0A0A0);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btn-icon:hover {
+  color: var(--color-foreground-primary, #E8E9EA);
+  background: var(--color-background-secondary, #2C2C2C);
+}
+
+/* ---- Forms ---- */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-foreground-secondary, #A0A0A0);
+}
+
+.form-input {
+  padding: 6px 8px;
+  background: var(--color-background-secondary, #2C2C2C);
+  border: 1px solid var(--color-background-tertiary, #3B3B3B);
+  border-radius: 5px;
+  color: var(--color-foreground-primary, #E8E9EA);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus {
+  border-color: var(--color-accent-primary, #7C3AED);
+}
+
+.form-input::placeholder {
+  color: var(--color-foreground-tertiary, #666);
+}
+
+/* ---- Selected frame info ---- */
+
+.selected-frame-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--color-background-secondary, #2C2C2C);
+  border-radius: 5px;
+}
+
+.chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--color-accent-primary, #7C3AED);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chip--instance {
+  background: #2563EB;
+}
+
+.frame-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-foreground-primary, #E8E9EA);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Children list (Define tab) ---- */
+
+.children-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding: 2px 0;
+}
+
+.child-row {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0 8px;
+  cursor: pointer;
+}
+
+.child-row input[type="checkbox"] {
+  grid-row: 1;
+  grid-column: 1;
+  accent-color: var(--color-accent-primary, #7C3AED);
+  cursor: pointer;
+}
+
+.child-name {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 12px;
+  color: var(--color-foreground-primary, #E8E9EA);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slot-name-input {
+  grid-row: 2;
+  grid-column: 2;
+  margin-top: 4px;
+  margin-bottom: 2px;
+}
+
+/* ---- Templates list ---- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.template-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--color-background-secondary, #2C2C2C);
+  border: 1px solid var(--color-background-tertiary, #3B3B3B);
+  border-radius: 6px;
+}
+
+.template-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.template-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-foreground-primary, #E8E9EA);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.template-meta {
+  font-size: 10px;
+  color: var(--color-foreground-secondary, #A0A0A0);
+}
+
+.template-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ---- Slots list (Fill tab) ---- */
+
+.slot-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--color-background-secondary, #2C2C2C);
+  border: 1px solid var(--color-background-tertiary, #3B3B3B);
+  border-radius: 6px;
+}
+
+.slot-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.slot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-foreground-tertiary, #666);
+  flex-shrink: 0;
+}
+
+.slot-dot--filled {
+  background: #22C55E;
+}
+
+.slot-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-foreground-primary, #E8E9EA);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slot-status {
+  font-size: 10px;
+  color: var(--color-foreground-secondary, #A0A0A0);
+  flex-shrink: 0;
+}
+
+/* ---- Define form gap ---- */
+
+#define-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- Toast ---- */
+
+.toast {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 8px 12px;
+  background: var(--color-accent-primary, #7C3AED);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  z-index: 100;
+  text-align: center;
+  animation: slideUp 0.2s ease;
+}
+
+.toast--error {
+  background: #DC2626;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}

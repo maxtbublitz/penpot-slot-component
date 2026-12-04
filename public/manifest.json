@@ -1,0 +1,11 @@
+{
+  "name": "Slot Components",
+  "description": "Define reusable component templates with named slot areas, then fill those slots with any design content.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": [
+    "content:read",
+    "content:write"
+  ]
+}

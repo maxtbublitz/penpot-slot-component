@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slot Components</title>
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- Header -->
+      <header class="app-header">
+        <span class="app-title">Slot Components</span>
+      </header>
+
+      <!-- Tabs -->
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="templates" role="tab">Templates</button>
+        <button class="tab-btn" data-tab="define" role="tab">Define</button>
+        <button class="tab-btn" data-tab="fill" role="tab">Fill Slots</button>
+      </nav>
+
+      <!-- ================================================================
+           Tab: Templates
+      ================================================================ -->
+      <div id="tab-templates" class="tab-panel active" role="tabpanel">
+        <div class="panel-row panel-row--spaced">
+          <span class="label-muted">Saved on this page</span>
+          <button id="btn-refresh-templates" class="btn-icon" title="Refresh">↻</button>
+        </div>
+        <div id="templates-list" class="list">
+          <p class="empty-state">No templates yet.<br/>Use the <strong>Define</strong> tab to create one.</p>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           Tab: Define
+      ================================================================ -->
+      <div id="tab-define" class="tab-panel" role="tabpanel">
+        <div class="panel-row panel-row--spaced">
+          <span class="label-muted">Select a frame on the canvas</span>
+          <button id="btn-get-selection" class="btn-secondary btn-sm">Get selection</button>
+        </div>
+
+        <div id="define-empty" class="empty-state">
+          Select a frame, then click <strong>Get selection</strong>.
+        </div>
+
+        <div id="define-form" class="hidden">
+          <div class="selected-frame-info">
+            <span class="chip">Frame</span>
+            <span id="selected-frame-name" class="frame-name"></span>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="input-template-name">Template name</label>
+            <input id="input-template-name" class="form-input" type="text" placeholder="e.g. Card Layout" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Children to use as slots</label>
+            <div id="children-list" class="children-list"></div>
+          </div>
+
+          <button id="btn-save-template" class="btn-primary btn-full">Save as template</button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           Tab: Fill Slots
+      ================================================================ -->
+      <div id="tab-fill" class="tab-panel" role="tabpanel">
+        <div class="panel-row panel-row--spaced">
+          <span class="label-muted">Select a slot instance</span>
+          <button id="btn-get-instance" class="btn-secondary btn-sm">Get selection</button>
+        </div>
+
+        <div id="fill-empty" class="empty-state">
+          Select a slot instance on the canvas, then click <strong>Get selection</strong>.
+        </div>
+
+        <div id="fill-panel" class="hidden">
+          <div class="selected-frame-info">
+            <span class="chip chip--instance">Instance</span>
+            <span id="instance-name" class="frame-name"></span>
+          </div>
+          <p class="hint">To fill a slot: select the content on the canvas, then click <strong>Fill</strong>.</p>
+          <div id="slots-list" class="list"></div>
+        </div>
+      </div>
+
+      <!-- Error toast -->
+      <div id="toast" class="toast hidden"></div>
+
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
